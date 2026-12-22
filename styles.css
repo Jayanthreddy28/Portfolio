@@ -1,0 +1,240 @@
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("fonts/dm-sans.woff2") format("woff2");
+}
+:root {
+  color-scheme: dark;
+  --ink: #f2f5f8;
+  --muted: #aebac7;
+  --page: #0a0f15;
+  --panel: #10161e;
+  --rule: #252f39;
+  --mint: #75e3ce;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 8px }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 17px/1.62 "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul { margin: 0 }
+p { color: var(--muted) }
+a { color: inherit; text-decoration: none }
+button, summary { cursor: pointer }
+button { border: none; color: inherit; padding: 0; font: inherit }
+a, button, summary, .icon { transition: color .18s, border-color .18s, background .18s, transform .18s }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px }
+::selection { background: var(--mint); color: var(--page) }
+.wrap { width: min(85%, 1180px); margin: auto }
+.symbols, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip:focus { display: block; padding: 12px }
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+header, .logo, nav, .resume, .actions, .actions a, .heading, .profile, summary,
+.degree, #contact, .contact-links a, footer, footer div, footer a {
+  display: flex;
+  align-items: center;
+}
+header, .degree, .heading, #contact, footer { justify-content: space-between }
+header {
+  height: 88px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  font-weight: 500;
+}
+.logo { gap: 10px; font-size: 24px; letter-spacing: -.05em; font-weight: 720 }
+.logo svg { fill: var(--mint); width: 27px }
+nav { gap: 38px; color: #c5cbd3; margin-left: 3% }
+.resume, .button {
+  font-size: 15px;
+  font-weight: 620;
+  border-radius: 7px;
+  justify-content: center;
+  line-height: 1.35;
+}
+.resume { border: 1px solid #45515d; padding: 10px 17px; gap: 10px }
+.resume:hover { border-color: var(--mint) }
+nav a:hover, .resume:hover, footer a:hover, .contact-links a:hover, .profile:hover,
+.actions a:not(.button):hover { color: var(--mint) }
+body:has(dialog[open]) { overflow: hidden }
+/* The mesh can run beyond the text column and fade into the outer margin. */
+body { overflow-x: clip }
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(66px,6.1vw,94px) 0 clamp(76px,6.6vw,104px);
+}
+.intro { width: 55% }
+.role {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 14px;
+  font-weight: 640;
+  margin-bottom: 23px;
+}
+.role::before { content: ""; width: 35px; height: 2px; background: currentColor }
+h1 {
+  font-size: clamp(50px,6.85vw,94px);
+  font-weight: 580;
+  letter-spacing: -.054em;
+  line-height: 1.01;
+  margin-left: -.046em;
+}
+.intro-copy {
+  margin: 26px 0 32px;
+  max-width: 29em;
+  font-size: clamp(17px,1.36vw,19px);
+  letter-spacing: -.008em;
+  text-wrap: pretty;
+}
+.actions { gap: 22px; color: #d2dae3 }
+.actions a:not(.button) { min-height: 42px }
+.actions .icon { width: 21px; height: 21px }
+.button { background: var(--mint); color: #09231f; padding: 15px 23px; gap: 18px; margin-right: 10px }
+.button .icon { width: 18px; height: 18px; stroke-width: 2.1 }
+.button:hover { background: #96f5e1 }
+.button:hover .icon { transform: translateY(2px) }
+.landscape {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 63%;
+  height: auto;
+  right: -8.5%;
+  pointer-events: none;
+  animation: pulse 9s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .83; transform: translateY(-51%) } }
+/* Projects */
+.block { border-top: 1px solid var(--rule); padding: 58px 0 80px }
+h2 { font-size: clamp(32px,3.15vw,44px); font-weight: 560; letter-spacing: -.045em; line-height: 1.18 }
+.heading { margin-bottom: 34px }
+.profile, summary { gap: 8px; font-size: 15px; font-weight: 560 }
+.profile { color: #c2cdd8 }
+.profile .icon, summary .icon { width: 16px; height: 16px }
+.profile:hover .icon, summary:hover .icon { transform: translate(2px,-2px) }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px }
+article, dialog {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+article { display: flex; flex-direction: column; transition: border-color .18s }
+article:hover { border-color: #435562 }
+.cover { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--rule) }
+.copy { flex: 1; display: flex; flex-direction: column; padding: 28px 30px }
+h3 { font-size: clamp(22px,2vw,28px); line-height: 1.25; letter-spacing: -.035em; font-weight: 590 }
+.copy p { margin-top: 12px; text-wrap: pretty; font-size: 16px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin: 20px 0 26px }
+.tags li { color: #c6d1dc; font-size: 14px; line-height: 1.5; padding: 4px 10px; border-radius: 5px; background: #1c2530 }
+details { margin-top: auto }
+summary { color: var(--mint); list-style: none; width: fit-content }
+summary::-webkit-details-marker { display: none }
+summary:hover { color: var(--ink) }
+dialog { width: min(93vw,620px); color: var(--ink); padding: 0; max-height: 90dvh; overflow: auto }
+dialog::backdrop { background: #02060acc; backdrop-filter: blur(5px) }
+dialog button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #0c121b;
+  border-radius: 50%;
+  border: 1px solid #42515f;
+}
+dialog button:hover { color: var(--mint) }
+.notes h4 { margin-top: 20px; font-size: 17px; font-weight: 620 }
+.notes p { margin-top: 4px }
+/* Skills and contact */
+.skills { display: grid; grid-template-columns: 1fr 1.13fr 1fr; gap: 4%; margin-top: 46px }
+.skills h3, .degree h3 { font-size: 21px; font-weight: 550; letter-spacing: -.02em }
+.skills .icon { width: 26px; height: 26px; color: var(--mint); margin-bottom: 13px }
+.skills .tags { margin-bottom: 0 }
+.skills li { background: transparent; border: 1px solid #2b3640 }
+.degree { gap: 15px; border-top: 1px solid var(--rule); margin-top: 56px; padding-top: 38px }
+.degree div { margin: 0 auto 0 12%; font-weight: 500 }
+.degree p { font-weight: 400; font-size: 16px }
+#contact { gap: 30px; padding: 80px 0 }
+#contact h2 { font-size: clamp(40px,4vw,62px); margin-bottom: 14px }
+#contact p { max-width: 440px }
+.contact-links a { font-size: clamp(17px,1.5vw,22px); gap: 14px; letter-spacing: -.01em }
+.contact-links a+a { margin-top: 18px }
+.contact-links .icon { color: var(--mint); width: 21px; height: 21px }
+footer { border-top: 1px solid var(--rule); padding: 30px 0; color: var(--muted) }
+footer div { gap: 22px }
+footer a { font-size: 15px; gap: 10px }
+footer>a .icon { transform: rotate(180deg) }
+@media(min-width:741px) {
+  .intro-copy { max-width: min(29em,89%) }
+  .landscape { mask-image: linear-gradient(to right, transparent 8%, black 29%) }
+}
+@media(max-width:1000px) {
+  .wrap { width: 90% }
+  nav { gap: 24px }
+  .landscape { width: 61%; right: -5.3% }
+  .grid { gap: 18px }
+  .copy { padding: 24px }
+  .skills { gap: 20px }
+  .degree div { margin-left: 4% }
+}
+@media(max-width:740px) {
+  .wrap { width: min(88%,540px) }
+  header { flex-wrap: wrap; height: auto; padding-top: 18px }
+  nav { width: 100%; margin: 14px 0 0; padding: 12px 0; border-top: 1px solid var(--rule); order: 3; justify-content: space-between; font-size: 14px; gap: 0 }
+  .logo { font-size: 22px; gap: 7px }
+  .logo svg { width: 23px }
+  .resume { font-size: 14px; padding: 9px 14px }
+  .hero { padding: 54px 0 0 }
+  .intro { width: 100% }
+  .role { font-size: 12px; gap: 12px; margin-bottom: 19px }
+  .role::before { width: 28px }
+  h1 { font-size: clamp(40px,13.3vw,78px); line-height: 1.04; letter-spacing: -.058em }
+  .intro-copy { margin: 20px 0 26px; font-size: 16px }
+  .actions { gap: clamp(14px,5vw,23px) }
+  .button { padding: 14px 17px; margin-right: 2px; gap: 12px; font-size: 14px }
+  .landscape { width: 113%; position: relative; display: block; right: auto; top: auto; margin: 8px -6.5% 0; transform: none; animation: none }
+  .block, #contact { padding: 46px 0 50px }
+  h2 { font-size: clamp(26px,6.8vw,36px) }
+  .heading { margin-bottom: 22px; gap: 16px }
+  .profile { display: none }
+  .grid, .skills { grid-template-columns: 1fr; gap: 24px }
+  .copy { padding: 21px 19px }
+  .tags { gap: 6px; margin: 16px 0 20px }
+  .tags li { font-size: 13px; padding: 4px 9px }
+  .skills .icon { float: left; margin: 0 10px 0 0; width: 23px; height: 23px }
+  .skills { margin-top: 30px; gap: 30px }
+  .skills h3, .degree h3 { font-size: 19px }
+  .degree, #contact { flex-direction: column; align-items: start }
+  .degree { gap: 10px; font-size: 16px; margin-top: 36px; padding-top: 30px }
+  .degree div { margin: 0 }
+  .contact-links a { font-size: clamp(14px,4.6vw,21px); gap: 10px }
+  footer { flex-wrap: wrap; row-gap: 18px }
+  footer small { width: 100%; order: 3 }
+  dialog button { width: 34px; height: 34px; right: 6px; top: 6px }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
